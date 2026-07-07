@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para meu amigo</title>
+
+<style>
+    body{
+        margin:0;
+        background:#000;
+        color:#fff;
+        font-family:Arial, sans-serif;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        text-align:center;
+    }
+
+    button{
+        padding:15px 35px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    #contador, #mensagem{
+        display:none;
+    }
+
+    #contador{
+        font-size:80px;
+        font-weight:bold;
+    }
+
+    #mensagem{
+        max-width:600px;
+        padding:20px;
+    }
+</style>
+</head>
+<body>
+
+<button id="botao" onclick="iniciar()">Clique aqui</button>
+
+<div id="contador">15</div>
+
+<div id="mensagem">
+    <h1>Para você </h1>
+    <p>
+        Queria que você soubesse o quanto a sua amizade é importante para mim.
+        Obrigado qro q tu se foda por estar presente nos momentos bons e difíceis n ligo. Você é um amigo
+        muito especial, e espero que nossa amizade dure por muitos anos.
+    </p>
+</div>
+
+<script>
+function iniciar() {
+    document.getElementById("botao").style.display = "none";
+    document.getElementById("contador").style.display = "block";
+
+    let tempo = 15;
+    const contador = document.getElementById("contador");
+
+    const intervalo = setInterval(() => {
+        tempo--;
+        contador.textContent = tempo;
+
+        if (tempo <= 0) {
+            clearInterval(intervalo);
+            contador.style.display = "none";
+            document.getElementById("mensagem").style.display = "block";
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
